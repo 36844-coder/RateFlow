@@ -1,0 +1,753 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historical Data — RateFlow Christmas Edition</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#12372A',
+        'burgundy-red': '#8B2635',
+        'champagne-gold': '#D6B66D',
+        'warm-ivory': '#F8F5ED',
+        'success': '#1E6F50',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE6',
+        'on-success-container': '#002116',
+        'warning': '#8E6B1F',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEFD2',
+        'on-warning-container': '#251A00',
+        'light-primary': '#12372A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2A4E3F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#8B2635',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDADB',
+        'light-on-secondary-container': '#40000D',
+        'light-tertiary': '#745B1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD2',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F8F5ED',
+        'light-on-background': '#1C1C17',
+        'light-surface': '#F8F5ED',
+        'light-surface-dim': '#DCDAD2',
+        'light-surface-bright': '#FEFCF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EB',
+        'light-surface-container': '#F1EEE6',
+        'light-surface-container-high': '#EBE8E0',
+        'light-surface-container-highest': '#E5E2DB',
+        'light-on-surface': '#1C1C17',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717974',
+        'light-outline-variant': '#C1C8C3',
+        'light-inverse-surface': '#12372A',
+        'light-inverse-on-surface': '#F8F5ED',
+        'light-inverse-primary': '#A8CFBD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Albert Sans"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'swap-rotate': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'swap-rotate': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'swap-rotate': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600&amp;family=Playfair:wght@600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .font-thai { font-family: "Albert Sans", "Noto Sans Thai", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold/30 selection:text-light-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Demo / Data Transparency Banner -->
+    <div class="bg-light-primary text-light-on-primary border-b border-champagne-gold/30">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-champagne-gold text-title-md" aria-hidden="true">info</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory">
+            Demo Mode Active: Displaying sample Bank of Thailand (BOT) historical reference data. Connect Python Flask backend for live BOT API series.
+          </span>
+        </div>
+        <a href="https://www.bot.or.th/th/statistics/exchange-rate.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-champagne-gold hover:underline">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Official BOT Portal</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Bar (Exact Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo -->
+        <a href="/" class="flex items-center gap-gutter-sm group">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-champagne-gold flex items-center justify-center shadow-sm border border-champagne-gold/40">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">currency_exchange</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary leading-none">RateFlow</span>
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">ac_unit</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Christmas Edition</span>
+              </span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">THB Reference Exchange</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="exchange-rates.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Exchange Rates</span>
+          </a>
+          <a href="currency-converter.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Currency Converter</span>
+          </a>
+          <a href="#historical-workspace" aria-current="page" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Historical Data</span>
+          </a>
+          <a href="index.html#about-us" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About Us</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" id="mobile-menu-icon">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden class="lg:hidden border-t border-light-outline-variant/60 bg-light-surface-container-lowest px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="/" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="exchange-rates.html" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Exchange Rates</span>
+        </a>
+        <a href="currency-converter.html" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Currency Converter</span>
+        </a>
+        <a href="#historical-workspace" aria-current="page" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-primary bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Historical Data</span>
+        </a>
+        <a href="index.html#about-us" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">About Us</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="historical-workspace" class="flex-1">
+
+      <!-- Page Header Band -->
+      <section class="relative overflow-hidden bg-light-primary text-warm-ivory py-gutter-xl border-b border-champagne-gold/30">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+          <span class="material-symbols-outlined absolute top-6 right-12 text-champagne-gold/25 text-headline-lg">park</span>
+          <span class="material-symbols-outlined absolute bottom-6 right-40 text-warm-ivory/15 text-title-lg">ac_unit</span>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-wrap items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-primary-container/90 border border-champagne-gold/50 w-fit">
+              <span class="w-2 h-2 rounded-full bg-champagne-gold" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warm-ivory">
+                BOT Historical Series • Demo Mode (Latest: 15 Dec 2026)
+              </span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-warm-ivory">
+              Historical Exchange Rates
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 max-w-prose">
+              Track daily reference movements against Thai Baht (THB) across 7-day, 30-day, and 90-day windows with period highs, lows, and averages.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="preview-loading-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md border border-champagne-gold/60 bg-light-primary-container/60 text-warm-ivory hover:bg-light-primary-container font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Preview Loading</span>
+            </button>
+            <button id="preview-empty-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md border border-champagne-gold/60 bg-light-primary-container/60 text-warm-ivory hover:bg-light-primary-container font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Preview Empty State</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Historical Summary Cards -->
+      <section aria-label="Historical Summary Metrics" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-gutter-xl pb-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest/90 backdrop-blur-md border border-champagne-gold/70 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Period Highest</h2>
+              <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">north_east</span>
+            </header>
+            <p id="stat-high-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums">—</p>
+            <p id="stat-high-date" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Peak reference rate</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest/90 backdrop-blur-md border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Period Lowest</h2>
+              <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">south_east</span>
+            </header>
+            <p id="stat-low-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums">—</p>
+            <p id="stat-low-date" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lowest reference rate</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest/90 backdrop-blur-md border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Period Average</h2>
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">equalizer</span>
+            </header>
+            <p id="stat-avg-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums">—</p>
+            <p id="stat-avg-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mean THB rate</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest/90 backdrop-blur-md border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Period Net Change</h2>
+              <span class="material-symbols-outlined text-light-tertiary text-title-lg" aria-hidden="true">timeline</span>
+            </header>
+            <p id="stat-change-val" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-success tabular-nums">—</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last updated: 15 Dec 2026</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Interactive Chart Card -->
+      <section aria-label="Interactive Historical Chart" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-lowest border border-champagne-gold/60 p-gutter-lg md:p-gutter-xl shadow-md flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">show_chart</span>
+                <h2 id="chart-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">
+                  USD / THB Historical Trend (30 Days)
+                </h2>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Source: Bank of Thailand (Demo Reference Series) • Updated 15 Dec 2026
+              </p>
+            </div>
+
+            <!-- Currency Dropdown & Date Range Selector -->
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <label class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Currency:</span>
+                <select id="history-currency-select" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-mono text-mono-md text-light-primary focus:border-light-primary focus:ring-2 focus:ring-champagne-gold/50 focus:outline-none">
+                  <option value="USD">🇺🇸 USD — US Dollar</option>
+                  <option value="EUR">🇪🇺 EUR — Euro</option>
+                  <option value="JPY">🇯🇵 JPY — Japanese Yen</option>
+                  <option value="CNY">🇨🇳 CNY — Chinese Yuan</option>
+                  <option value="GBP">🇬🇧 GBP — British Pound</option>
+                </select>
+              </label>
+
+              <div class="inline-flex rounded-md bg-light-surface-container p-gutter-xs border border-light-outline-variant/60" role="group" aria-label="Historical date range">
+                <button type="button" data-days="7" class="history-range-btn px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">7 Days</span>
+                </button>
+                <button type="button" data-days="30" class="history-range-btn px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">30 Days</span>
+                </button>
+                <button type="button" data-days="90" class="history-range-btn px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">90 Days</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Loading State -->
+          <div id="chart-loading-state" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 py-section px-gutter-lg flex flex-col items-center justify-center gap-gutter-md">
+            <span class="material-symbols-outlined text-light-primary text-headline-lg animate-spin" aria-hidden="true">progress_activity</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Loading historical exchange rate series...
+            </p>
+          </div>
+
+          <!-- Empty Data State -->
+          <div id="chart-empty-state" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 py-section px-gutter-lg flex flex-col items-center justify-center gap-gutter-md text-center">
+            <span class="material-symbols-outlined text-light-secondary text-headline-lg" aria-hidden="true">event_busy</span>
+            <div class="flex flex-col gap-gutter-xs max-w-md">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">No Historical Data Available</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                No Bank of Thailand reference records were returned for this selection. Try another currency or restore the demo series.
+              </p>
+            </div>
+            <button id="restore-data-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg">Restore Demo Series</span>
+            </button>
+          </div>
+
+          <!-- Interactive SVG Financial Line Chart -->
+          <div id="chart-container" class="relative rounded-lg bg-light-surface-bright border border-light-outline-variant/50 p-gutter-md">
+            <div id="chart-tooltip" hidden class="pointer-events-none absolute z-10 rounded-md bg-light-primary text-warm-ivory px-gutter-md py-gutter-xs shadow-md border border-champagne-gold/60">
+              <div id="tooltip-date" data-design-text-token="label-sm" class="font-label text-label-sm text-champagne-gold"></div>
+              <div id="tooltip-rate" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums"></div>
+            </div>
+            <svg id="historical-chart-svg" viewBox="0 0 860 320" class="w-full h-auto overflow-visible" role="img" aria-label="Historical exchange rate line chart against Thai Baht"></svg>
+          </div>
+
+          <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/50 text-light-on-surface-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">
+              Hover or tap points along the chart to inspect exact daily reference values.
+            </span>
+            <a href="https://portal.api.bot.or.th/portal/catalogue-products/exchange-rates-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-light-primary hover:underline font-label text-label-sm">
+              <span data-design-text-token="label-sm">BOT Historical API Spec</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Recent Daily Historical Log Table -->
+      <section aria-label="Daily Historical Breakdown" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg pb-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Recent Daily Reference Log</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Showing latest 7 recorded days in selected window</span>
+          </div>
+
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-gutter-md">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Date</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Pair</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-md text-right">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Reference Mid (THB)</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md text-right">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Daily Change</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="history-log-body" class="divide-y divide-light-outline-variant/50">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Exact Shell Parity) -->
+    <footer class="bg-light-primary text-warm-ivory border-t border-champagne-gold/40">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-champagne-gold text-headline-md" aria-hidden="true">currency_exchange</span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-warm-ivory">RateFlow</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary">Christmas Edition</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory/80 max-w-prose">
+            Elegant, transparent Thai Baht (THB) exchange rate monitoring and conversion prepared for Bank of Thailand API integration.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold">Quick Navigation</h4>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="/" class="font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">Home</a></li>
+            <li><a href="exchange-rates.html" class="font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">Exchange Rates</a></li>
+            <li><a href="currency-converter.html" class="font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">Currency Converter</a></li>
+            <li><a href="#historical-workspace" class="font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">Historical Data</a></li>
+            <li><a href="index.html#about-us" class="font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold">Official Data Source</h4>
+          <a href="https://www.bot.or.th/th/statistics/exchange-rate.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">
+            <span>Bank of Thailand — Exchange Rates</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+          </a>
+          <a href="https://portal.api.bot.or.th/portal/catalogue-products/exchange-rates-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">
+            <span>BOT API Developer Portal</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-champagne-gold/20">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory/80">
+            Copyright © 2026 RateFlow. All rights reserved.
+          </span>
+          <div class="flex items-center gap-gutter-xs text-champagne-gold">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">park</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Wishing you a prosperous Holiday Season</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const BASE_RATES = {
+        USD: 34.4820,
+        EUR: 36.4845,
+        JPY: 0.2250,
+        CNY: 4.7755,
+        GBP: 43.8550
+      };
+
+      const state = {
+        currency: 'USD',
+        days: 30,
+        mode: 'data' // 'data' | 'loading' | 'empty'
+      };
+
+      const els = {
+        mobileToggle: document.getElementById('mobile-menu-toggle'),
+        mobileDrawer: document.getElementById('mobile-nav-drawer'),
+        mobileIcon: document.getElementById('mobile-menu-icon'),
+        currencySelect: document.getElementById('history-currency-select'),
+        chartTitle: document.getElementById('chart-title'),
+        chartContainer: document.getElementById('chart-container'),
+        chartLoading: document.getElementById('chart-loading-state'),
+        chartEmpty: document.getElementById('chart-empty-state'),
+        chartSvg: document.getElementById('historical-chart-svg'),
+        tooltip: document.getElementById('chart-tooltip'),
+        tooltipDate: document.getElementById('tooltip-date'),
+        tooltipRate: document.getElementById('tooltip-rate'),
+        statHighVal: document.getElementById('stat-high-val'),
+        statHighDate: document.getElementById('stat-high-date'),
+        statLowVal: document.getElementById('stat-low-val'),
+        statLowDate: document.getElementById('stat-low-date'),
+        statAvgVal: document.getElementById('stat-avg-val'),
+        statAvgLabel: document.getElementById('stat-avg-label'),
+        statChangeVal: document.getElementById('stat-change-val'),
+        logBody: document.getElementById('history-log-body'),
+        previewLoadingBtn: document.getElementById('preview-loading-btn'),
+        previewEmptyBtn: document.getElementById('preview-empty-btn'),
+        restoreDataBtn: document.getElementById('restore-data-btn')
+      };
+
+      els.mobileToggle.addEventListener('click', () => {
+        const isHidden = els.mobileDrawer.hasAttribute('hidden');
+        if (isHidden) {
+          els.mobileDrawer.removeAttribute('hidden');
+          els.mobileToggle.setAttribute('aria-expanded', 'true');
+          els.mobileIcon.textContent = 'close';
+        } else {
+          els.mobileDrawer.setAttribute('hidden', '');
+          els.mobileToggle.setAttribute('aria-expanded', 'false');
+          els.mobileIcon.textContent = 'menu';
+        }
+      });
+
+      function generateSeries(currency, days) {
+        const base = BASE_RATES[currency] || 34.4820;
+        const points = [];
+        const endDate = new Date('2026-12-15T00:00:00Z');
+        for (let i = days - 1; i >= 0; i--) {
+          const d = new Date(endDate);
+          d.setUTCDate(endDate.getUTCDate() - i);
+          const wave = Math.sin(i * 0.42) * 0.0085 + Math.cos(i * 0.19) * 0.005;
+          const drift = ((days - i) / days - 0.5) * 0.011;
+          const rate = Number((base * (1 + wave + drift)).toFixed(4));
+          const label = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' });
+          points.push({ date: label, rate: rate });
+        }
+        return points;
+      }
+
+      function setViewMode(mode) {
+        state.mode = mode;
+        els.chartContainer.setAttribute('hidden', '');
+        els.chartLoading.setAttribute('hidden', '');
+        els.chartEmpty.setAttribute('hidden', '');
+
+        if (mode === 'loading') {
+          els.chartLoading.removeAttribute('hidden');
+        } else if (mode === 'empty') {
+          els.chartEmpty.removeAttribute('hidden');
+          els.statHighVal.textContent = '—';
+          els.statLowVal.textContent = '—';
+          els.statAvgVal.textContent = '—';
+          els.statChangeVal.textContent = '—';
+          els.logBody.innerHTML = '';
+        } else {
+          els.chartContainer.removeAttribute('hidden');
+          renderChart();
+        }
+      }
+
+      function renderChart() {
+        const series = generateSeries(state.currency, state.days);
+        els.chartTitle.textContent = `${state.currency} / THB Historical Trend (${state.days} Days)`;
+
+        let highPt = series[0];
+        let lowPt = series[0];
+        let sum = 0;
+
+        series.forEach(pt => {
+          if (pt.rate > highPt.rate) highPt = pt;
+          if (pt.rate < lowPt.rate) lowPt = pt;
+          sum += pt.rate;
+        });
+
+        const avg = sum / series.length;
+        const firstVal = series[0].rate;
+        const lastVal = series[series.length - 1].rate;
+        const pctChange = ((lastVal - firstVal) / firstVal) * 100;
+
+        els.statHighVal.textContent = `${highPt.rate.toFixed(4)} THB`;
+        els.statHighDate.textContent = `Recorded on ${highPt.date} 2026`;
+        els.statLowVal.textContent = `${lowPt.rate.toFixed(4)} THB`;
+        els.statLowDate.textContent = `Recorded on ${lowPt.date} 2026`;
+        els.statAvgVal.textContent = `${avg.toFixed(4)} THB`;
+        els.statAvgLabel.textContent = `${state.days}-day mean (${state.currency}/THB)`;
+        els.statChangeVal.textContent = `${pctChange >= 0 ? '+' : ''}${pctChange.toFixed(2)}%`;
+        els.statChangeVal.className = `font-mono text-mono-lg tabular-nums ${pctChange >= 0 ? 'text-success' : 'text-light-error'}`;
+
+        const W = 860;
+        const H = 320;
+        const padL = 66;
+        const padR = 24;
+        const padT = 24;
+        const padB = 36;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const range = (highPt.rate - lowPt.rate) || 0.001;
+
+        const coords = series.map((pt, idx) => {
+          const x = padL + (idx / (series.length - 1)) * plotW;
+          const y = padT + (1 - (pt.rate - lowPt.rate) / range) * plotH;
+          return { x, y, ...pt };
+        });
+
+        const linePath = coords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+        const gridSteps = 4;
+        let gridHtml = '';
+        for (let i = 0; i <= gridSteps; i++) {
+          const y = padT + (i / gridSteps) * plotH;
+          const val = highPt.rate - (i / gridSteps) * range;
+          gridHtml += `
+            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#C1C8C3" stroke-dasharray="4 4" stroke-width="1" />
+            <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#414844" font-family="Spline Sans Mono, monospace" font-size="11">${val.toFixed(4)}</text>
+          `;
+        }
+
+        const xTicks = 5;
+        let xLabelsHtml = '';
+        for (let i = 0; i < xTicks; i++) {
+          const idx = Math.round((i / (xTicks - 1)) * (coords.length - 1));
+          const p = coords[idx];
+          xLabelsHtml += `<text x="${p.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#414844" font-family="Albert Sans, sans-serif" font-size="11">${p.date}</text>`;
+        }
+
+        const dotsHtml = coords.map((p, idx) => `
+          <circle
+            cx="${p.x.toFixed(1)}"
+            cy="${p.y.toFixed(1)}"
+            r="5"
+            fill="#D6B66D"
+            stroke="#12372A"
+            stroke-width="2"
+            opacity="0"
+            class="chart-dot cursor-pointer transition-opacity duration-state-change hover:opacity-100"
+            data-idx="${idx}"
+          />
+        `).join('');
+
+        els.chartSvg.innerHTML = `
+          <defs>
+            <linearGradient id="histAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#12372A" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#D6B66D" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          ${gridHtml}
+          <path d="${areaPath}" fill="url(#histAreaGrad)" />
+          <path d="${linePath}" fill="none" stroke="#12372A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          ${xLabelsHtml}
+          ${dotsHtml}
+        `;
+
+        els.chartSvg.querySelectorAll('.chart-dot').forEach(dot => {
+          dot.addEventListener('mouseenter', () => {
+            const idx = parseInt(dot.getAttribute('data-idx'), 10);
+            const pt = coords[idx];
+            dot.setAttribute('opacity', '1');
+            els.tooltipDate.textContent = `${pt.date} 2026`;
+            els.tooltipRate.textContent = `1 ${state.currency} = ${pt.rate.toFixed(4)} THB`;
+            els.tooltip.style.left = `${Math.min(Math.max((pt.x / W) * 100, 10), 75)}%`;
+            els.tooltip.style.top = '12px';
+            els.tooltip.removeAttribute('hidden');
+          });
+          dot.addEventListener('mouseleave', () => {
+            dot.setAttribute('opacity', '0');
+            els.tooltip.setAttribute('hidden', '');
+          });
+        });
+
+        // Populate Recent Daily Log (last 7 entries, newest first)
+        const recent = series.slice(-7).reverse();
+        els.logBody.innerHTML = recent.map((pt, i) => {
+          const prev = series[series.length - 1 - i - 1];
+          let deltaHtml = `<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">—</span>`;
+          if (prev) {
+            const diffPct = ((pt.rate - prev.rate) / prev.rate) * 100;
+            if (diffPct >= 0) {
+              deltaHtml = `
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">+${diffPct.toFixed(2)}%</span>
+                </span>`;
+            } else {
+              deltaHtml = `
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">${diffPct.toFixed(2)}%</span>
+                </span>`;
+            }
+          }
+
+          return `
+            <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+              <td class="px-gutter-lg py-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${pt.date} 2026</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">${state.currency} / THB</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md text-right">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${pt.rate.toFixed(4)}</span>
+              </td>
+              <td class="px-gutter-lg py-gutter-md text-right">
+                ${deltaHtml}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      els.currencySelect.addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        setViewMode('loading');
+        setTimeout(() => setViewMode('data'), 180);
+      });
+
+      document.querySelectorAll('.history-range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.days = parseInt(btn.getAttribute('data-days'), 10);
+          document.querySelectorAll('.history-range-btn').forEach(b => {
+            b.className = 'history-range-btn px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change';
+          });
+          btn.className = 'history-range-btn px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+          setViewMode('loading');
+          setTimeout(() => setViewMode('data'), 180);
+        });
+      });
+
+      els.previewLoadingBtn.addEventListener('click', () => setViewMode('loading'));
+      els.previewEmptyBtn.addEventListener('click', () => setViewMode('empty'));
+      els.restoreDataBtn.addEventListener('click', () => setViewMode('data'));
+
+      setViewMode('data');
+    })();
+  </script>
+
+
+</body></html>

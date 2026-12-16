@@ -1,0 +1,637 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter — RateFlow Christmas Edition</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#12372A',
+        'burgundy-red': '#8B2635',
+        'champagne-gold': '#D6B66D',
+        'warm-ivory': '#F8F5ED',
+        'success': '#1E6F50',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE6',
+        'on-success-container': '#002116',
+        'warning': '#8E6B1F',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEFD2',
+        'on-warning-container': '#251A00',
+        'light-primary': '#12372A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2A4E3F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#8B2635',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDADB',
+        'light-on-secondary-container': '#40000D',
+        'light-tertiary': '#745B1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD2',
+        'light-on-tertiary-container': '#251A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F8F5ED',
+        'light-on-background': '#1C1C17',
+        'light-surface': '#F8F5ED',
+        'light-surface-dim': '#DCDAD2',
+        'light-surface-bright': '#FEFCF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EB',
+        'light-surface-container': '#F1EEE6',
+        'light-surface-container-high': '#EBE8E0',
+        'light-surface-container-highest': '#E5E2DB',
+        'light-on-surface': '#1C1C17',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717974',
+        'light-outline-variant': '#C1C8C3',
+        'light-inverse-surface': '#12372A',
+        'light-inverse-on-surface': '#F8F5ED',
+        'light-inverse-primary': '#A8CFBD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Albert Sans"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'swap-rotate': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'swap-rotate': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'swap-rotate': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600&amp;family=Playfair:wght@600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .font-thai { font-family: "Albert Sans", "Noto Sans Thai", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-champagne-gold/30 selection:text-light-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Demo / Data Transparency Banner -->
+    <div class="bg-light-primary text-light-on-primary border-b border-champagne-gold/30">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-champagne-gold text-title-md" aria-hidden="true">info</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory">
+            Demo Mode Active: Displaying sample Bank of Thailand (BOT) reference data for preview. Connect Python Flask backend for live BOT API rates.
+          </span>
+        </div>
+        <a href="https://www.bot.or.th/th/statistics/exchange-rate.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-champagne-gold hover:underline">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Official BOT Portal</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Bar (Exact Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-light-surface/90 backdrop-blur-md border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo -->
+        <a href="/" class="flex items-center gap-gutter-sm group">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-champagne-gold flex items-center justify-center shadow-sm border border-champagne-gold/40">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">currency_exchange</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary leading-none">RateFlow</span>
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">ac_unit</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Christmas Edition</span>
+              </span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">THB Reference Exchange</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="exchange-rates.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Exchange Rates</span>
+          </a>
+          <a href="/currency-converter-workspace" aria-current="page" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Currency Converter</span>
+          </a>
+          <a href="historical-data.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Historical Data</span>
+          </a>
+          <a href="index.html#about-us" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About Us</span>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" id="mobile-menu-icon">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden class="lg:hidden border-t border-light-outline-variant/60 bg-light-surface-container-lowest px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="/" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="exchange-rates.html" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Exchange Rates</span>
+        </a>
+        <a href="/currency-converter-workspace" aria-current="page" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-primary bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Currency Converter</span>
+        </a>
+        <a href="historical-data.html" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Historical Data</span>
+        </a>
+        <a href="index.html#about-us" class="mobile-nav-link px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">About Us</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="converter-workspace" class="flex-1">
+
+      <!-- Page Header Band -->
+      <section class="bg-light-primary text-warm-ivory py-gutter-xl border-b border-champagne-gold/30">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-wrap items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-primary-container/90 border border-champagne-gold/50 w-fit">
+              <span class="w-2 h-2 rounded-full bg-champagne-gold" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warm-ivory">
+                BOT Reference Calculator • Demo Mode (15 Dec 2026)
+              </span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-warm-ivory">
+              Currency Converter
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-warm-ivory/85 max-w-prose">
+              Calculate instant reference conversions across Thai Baht (THB) and 10 major international currencies using Bank of Thailand benchmark rates.
+            </p>
+          </div>
+
+          <a href="exchange-rates.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md border border-champagne-gold/60 bg-light-primary-container/60 text-warm-ivory hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_chart</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">View Full Rate Table</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Main Converter & Popular Pairs Grid -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left / Main Converter Card -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-lowest/95 backdrop-blur-md border border-champagne-gold/60 p-gutter-lg md:p-gutter-xl shadow-md flex flex-col gap-gutter-lg">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-secondary text-headline-md" aria-hidden="true">calculate</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Convert Currencies</h2>
+              </div>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-champagne-gold">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Demo Reference Rates</span>
+              </span>
+            </header>
+
+            <!-- Amount + Quick Presets -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <label for="converter-amount" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Amount</label>
+                <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Quick amount presets">
+                  <button type="button" data-amount="100" class="preset-amount-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 font-mono text-mono-sm text-light-on-surface-variant hover:border-champagne-gold hover:text-light-primary">100</button>
+                  <button type="button" data-amount="1000" class="preset-amount-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm">1,000</button>
+                  <button type="button" data-amount="5000" class="preset-amount-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 font-mono text-mono-sm text-light-on-surface-variant hover:border-champagne-gold hover:text-light-primary">5,000</button>
+                  <button type="button" data-amount="10000" class="preset-amount-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 font-mono text-mono-sm text-light-on-surface-variant hover:border-champagne-gold hover:text-light-primary">10,000</button>
+                </div>
+              </div>
+
+              <input id="converter-amount" type="number" step="any" min="0" value="1000" placeholder="Enter amount" aria-describedby="converter-error-msg" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md font-mono text-mono-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-champagne-gold/50 focus:outline-none">
+            </div>
+
+            <!-- From / Swap / To Row -->
+            <div class="grid grid-cols-1 md:grid-cols-11 gap-gutter-md items-end">
+              <div class="md:col-span-5">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">From Currency</span>
+                  <select id="converter-from" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-champagne-gold/50 focus:outline-none"></select>
+                </label>
+              </div>
+
+              <div class="md:col-span-1 flex justify-center">
+                <button id="swap-currencies-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Swap currencies" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-champagne-gold bg-light-surface-container-lowest text-light-primary shadow-sm hover:bg-light-tertiary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold transition-transform duration-swap-rotate hover:rotate-180">
+                  <span class="material-symbols-outlined text-title-lg">swap_horiz</span>
+                </button>
+              </div>
+
+              <div class="md:col-span-5">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">To Currency</span>
+                  <select id="converter-to" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-champagne-gold/50 focus:outline-none"></select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Convert Action Button -->
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <button id="convert-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold transition-transform duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">currency_exchange</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Convert Now</span>
+              </button>
+
+              <button id="simulate-error-btn" type="button" class="px-gutter-md py-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-secondary hover:bg-light-surface-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Test Error State</span>
+              </button>
+            </div>
+
+            <!-- Error State Banner -->
+            <div id="converter-error-box" hidden role="alert" class="rounded-md bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">error</span>
+              <span id="converter-error-msg" data-design-text-token="body-sm" class="font-body text-body-sm">
+                Please enter a valid positive number greater than 0.
+              </span>
+            </div>
+
+            <!-- Loading State Indicator -->
+            <div id="converter-loading-box" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 p-gutter-lg flex items-center justify-center gap-gutter-md">
+              <span class="material-symbols-outlined text-light-primary text-title-lg animate-spin" aria-hidden="true">progress_activity</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Fetching reference conversion...</span>
+            </div>
+
+            <!-- Conversion Result Panel -->
+            <div id="converter-result-box" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="result-from-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+                  1,000.00 USD (Dollar) =
+                </span>
+                <span id="result-output-value" data-design-text-token="headline-lg" class="font-mono text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">
+                  34,482.00 THB
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/50">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Exchange Rate Used</span>
+                  <span id="result-rate-used" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">1 USD = 34.4820 THB</span>
+                </div>
+                <div class="flex flex-col sm:items-end gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Inverse Rate</span>
+                  <span id="result-inverse-rate" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">1 THB = 0.0290 USD</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/50">
+              <span id="result-data-date" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Latest data date: 15 Dec 2026 • Bank of Thailand (Demo Mode)
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Reference rates only
+              </span>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Right Sidebar: Popular Pairs & Cross-Currency Breakdown -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Popular THB Pairs</h2>
+              <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">star</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Tap any pair to load it directly into the converter.
+            </p>
+            <div id="popular-pairs-grid" class="grid grid-cols-1 gap-gutter-sm">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+
+          <!-- Multi-Currency Equivalent Box -->
+          <article class="rounded-xl bg-light-surface-container-low border border-champagne-gold/50 p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 id="breakdown-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Equivalent Values</h2>
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">compare_arrows</span>
+            </header>
+            <div id="breakdown-list" class="flex flex-col divide-y divide-light-outline-variant/50">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+        </aside>
+
+      </section>
+
+    </main>
+
+    <!-- Footer (Exact Shell Parity) -->
+    <footer class="bg-light-primary text-warm-ivory border-t border-champagne-gold/40">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-champagne-gold text-headline-md" aria-hidden="true">currency_exchange</span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-warm-ivory">RateFlow</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary">Christmas Edition</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory/80 max-w-prose">
+            Elegant, transparent Thai Baht (THB) exchange rate monitoring and conversion prepared for Bank of Thailand API integration.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold">Quick Navigation</h4>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="/" class="font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">Home</a></li>
+            <li><a href="exchange-rates.html" class="font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">Exchange Rates</a></li>
+            <li><a href="/currency-converter-workspace" class="font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">Currency Converter</a></li>
+            <li><a href="historical-data.html" class="font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">Historical Data</a></li>
+            <li><a href="index.html#about-us" class="font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-champagne-gold">Official Data Source</h4>
+          <a href="https://www.bot.or.th/th/statistics/exchange-rate.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">
+            <span>Bank of Thailand — Exchange Rates</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+          </a>
+          <a href="https://portal.api.bot.or.th/portal/catalogue-products/exchange-rates-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-warm-ivory/85 hover:text-champagne-gold">
+            <span>BOT API Developer Portal</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-champagne-gold/20">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory/80">
+            Copyright © 2026 RateFlow. All rights reserved.
+          </span>
+          <div class="flex items-center gap-gutter-xs text-champagne-gold">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">park</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Wishing you a prosperous Holiday Season</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEMO_CURRENCIES = [
+        { code: 'THB', name: 'Thailand — Baht', symbol: '฿', flag: '🇹🇭', mid: 1.0000 },
+        { code: 'USD', name: 'United States — Dollar', symbol: '$', flag: '🇺🇸', mid: 34.4820 },
+        { code: 'EUR', name: 'Eurozone — Euro', symbol: '€', flag: '🇪🇺', mid: 36.4845 },
+        { code: 'GBP', name: 'United Kingdom — Pound', symbol: '£', flag: '🇬🇧', mid: 43.8550 },
+        { code: 'JPY', name: 'Japan — Yen', symbol: '¥', flag: '🇯🇵', mid: 0.2250 },
+        { code: 'CNY', name: 'China — Yuan Renminbi', symbol: '¥', flag: '🇨🇳', mid: 4.7755 },
+        { code: 'SGD', name: 'Singapore — Dollar', symbol: 'S$', flag: '🇸🇬', mid: 25.7365 },
+        { code: 'AUD', name: 'Australia — Dollar', symbol: 'A$', flag: '🇦🇺', mid: 22.1665 },
+        { code: 'HKD', name: 'Hong Kong — Dollar', symbol: 'HK$', flag: '🇭🇰', mid: 4.4400 },
+        { code: 'MYR', name: 'Malaysia — Ringgit', symbol: 'RM', flag: '🇲🇾', mid: 7.7980 },
+        { code: 'KRW', name: 'South Korea — Won', symbol: '₩', flag: '🇰🇷', mid: 0.0247 }
+      ];
+
+      const LAST_UPDATED = '15 Dec 2026';
+
+      const els = {
+        mobileToggle: document.getElementById('mobile-menu-toggle'),
+        mobileDrawer: document.getElementById('mobile-nav-drawer'),
+        mobileIcon: document.getElementById('mobile-menu-icon'),
+        amountInput: document.getElementById('converter-amount'),
+        fromSelect: document.getElementById('converter-from'),
+        toSelect: document.getElementById('converter-to'),
+        swapBtn: document.getElementById('swap-currencies-btn'),
+        convertBtn: document.getElementById('convert-btn'),
+        errorBox: document.getElementById('converter-error-box'),
+        errorMsg: document.getElementById('converter-error-msg'),
+        loadingBox: document.getElementById('converter-loading-box'),
+        resultBox: document.getElementById('converter-result-box'),
+        resultFrom: document.getElementById('result-from-summary'),
+        resultOut: document.getElementById('result-output-value'),
+        resultRate: document.getElementById('result-rate-used'),
+        resultInverse: document.getElementById('result-inverse-rate'),
+        resultDate: document.getElementById('result-data-date'),
+        simulateErrorBtn: document.getElementById('simulate-error-btn'),
+        popularGrid: document.getElementById('popular-pairs-grid'),
+        breakdownList: document.getElementById('breakdown-list'),
+        breakdownHeading: document.getElementById('breakdown-heading')
+      };
+
+      els.mobileToggle.addEventListener('click', () => {
+        const isHidden = els.mobileDrawer.hasAttribute('hidden');
+        if (isHidden) {
+          els.mobileDrawer.removeAttribute('hidden');
+          els.mobileToggle.setAttribute('aria-expanded', 'true');
+          els.mobileIcon.textContent = 'close';
+        } else {
+          els.mobileDrawer.setAttribute('hidden', '');
+          els.mobileToggle.setAttribute('aria-expanded', 'false');
+          els.mobileIcon.textContent = 'menu';
+        }
+      });
+
+      function populateSelects() {
+        const optionsHtml = DEMO_CURRENCIES.map(c =>
+          `<option value="${c.code}">${c.flag} ${c.code} — ${c.name.split('—')[1].trim()}</option>`
+        ).join('');
+        els.fromSelect.innerHTML = optionsHtml;
+        els.toSelect.innerHTML = optionsHtml;
+        els.fromSelect.value = 'USD';
+        els.toSelect.value = 'THB';
+      }
+
+      function renderPopularPairs() {
+        const pairs = ['USD', 'EUR', 'GBP', 'JPY', 'SGD', 'CNY'];
+        els.popularGrid.innerHTML = pairs.map(code => {
+          const c = DEMO_CURRENCIES.find(item => item.code === code);
+          return `
+            <button type="button" data-pair="${code}" class="popular-pair-btn w-full rounded-md bg-light-surface-container-low border border-light-outline-variant/60 px-gutter-md py-gutter-sm flex items-center justify-between hover:border-champagne-gold hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="text-title-md" aria-hidden="true">${c.flag}</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">${c.code} → THB</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${c.mid.toFixed(4)}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.popular-pair-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            els.fromSelect.value = btn.getAttribute('data-pair');
+            els.toSelect.value = 'THB';
+            performConversion(false);
+          });
+        });
+      }
+
+      function renderBreakdown(amount, fromCurr) {
+        const targets = ['THB', 'USD', 'EUR', 'GBP', 'JPY', 'SGD'].filter(code => code !== fromCurr.code).slice(0, 5);
+        els.breakdownHeading.textContent = `${amount.toLocaleString('en-US', { maximumFractionDigits: 2 })} ${fromCurr.code} Equals`;
+        els.breakdownList.innerHTML = targets.map(code => {
+          const target = DEMO_CURRENCIES.find(c => c.code === code);
+          const val = amount * (fromCurr.mid / target.mid);
+          return `
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span aria-hidden="true">${target.flag}</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">${target.code}</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function performConversion(showBriefLoading = false) {
+        const rawVal = parseFloat(els.amountInput.value);
+        if (isNaN(rawVal) || rawVal <= 0) {
+          els.errorMsg.textContent = 'Please enter a valid positive number greater than 0.';
+          els.errorBox.removeAttribute('hidden');
+          els.resultBox.setAttribute('hidden', '');
+          return;
+        }
+        els.errorBox.setAttribute('hidden', '');
+
+        const runCalc = () => {
+          const fromCurr = DEMO_CURRENCIES.find(c => c.code === els.fromSelect.value);
+          const toCurr = DEMO_CURRENCIES.find(c => c.code === els.toSelect.value);
+          if (!fromCurr || !toCurr) return;
+
+          const rate = fromCurr.mid / toCurr.mid;
+          const inverse = toCurr.mid / fromCurr.mid;
+          const converted = rawVal * rate;
+
+          els.resultFrom.textContent = `${rawVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${fromCurr.code} (${fromCurr.name.split('—')[1].trim()}) =`;
+          els.resultOut.textContent = `${converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${toCurr.code}`;
+          els.resultRate.textContent = `1 ${fromCurr.code} = ${rate.toFixed(4)} ${toCurr.code}`;
+          els.resultInverse.textContent = `1 ${toCurr.code} = ${inverse.toFixed(4)} ${fromCurr.code}`;
+          els.resultDate.textContent = `Latest data date: ${LAST_UPDATED} • Bank of Thailand (Demo Mode)`;
+
+          renderBreakdown(rawVal, fromCurr);
+
+          els.loadingBox.setAttribute('hidden', '');
+          els.resultBox.removeAttribute('hidden');
+        };
+
+        if (showBriefLoading) {
+          els.resultBox.setAttribute('hidden', '');
+          els.loadingBox.removeAttribute('hidden');
+          setTimeout(runCalc, 220);
+        } else {
+          runCalc();
+        }
+      }
+
+      document.querySelectorAll('.preset-amount-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          els.amountInput.value = btn.getAttribute('data-amount');
+          document.querySelectorAll('.preset-amount-btn').forEach(b => {
+            b.className = 'preset-amount-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant/60 font-mono text-mono-sm text-light-on-surface-variant hover:border-champagne-gold hover:text-light-primary';
+          });
+          btn.className = 'preset-amount-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-sm';
+          performConversion(false);
+        });
+      });
+
+      els.convertBtn.addEventListener('click', () => performConversion(true));
+      els.amountInput.addEventListener('input', () => performConversion(false));
+      els.fromSelect.addEventListener('change', () => performConversion(false));
+      els.toSelect.addEventListener('change', () => performConversion(false));
+
+      els.swapBtn.addEventListener('click', () => {
+        const temp = els.fromSelect.value;
+        els.fromSelect.value = els.toSelect.value;
+        els.toSelect.value = temp;
+        performConversion(false);
+      });
+
+      els.simulateErrorBtn.addEventListener('click', () => {
+        els.errorMsg.textContent = 'Demo Error Preview: Unable to reach Bank of Thailand API endpoint. Displaying fallback demo reference rates.';
+        els.errorBox.removeAttribute('hidden');
+      });
+
+      populateSelects();
+      renderPopularPairs();
+      performConversion(false);
+    })();
+  </script>
+
+
+</body></html>
